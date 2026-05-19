@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AG AstroVerse | Explore the Universe</title>
+    <meta name="google-site-verification" content="TGcAvW56g2QKGqLNr8gOgOgweF9bh7zis_NvWLkYmcU" />
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="AG AstroVerse is an interactive astronomy website with detailed planet information, space visuals and solar system exploration.">
+
+<meta name="keywords" content="space, planets, astronomy, solar system, mars, jupiter, universe, AG AstroVerse">
+
+<meta name="author" content="Aditya D. Gaikwad">
+
+</head>
+
+<body class="home-page">
+    <div class="stars"></div>
+<div class="twinkling"></div>
+
+<nav class="navbar">
+
+    <div class="logo">
+        <img src="images/logo.png" alt="logo">
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="planets.html">Planets</a>
+        <a href="#">Galaxies</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <button id="theme-toggle">🌙 Mode</button>
+
+    <div class="search-box">
+
+<input type="text" id="searchInput" placeholder="Search planets...">
+
+<button onclick="searchPlanet()">Search</button>
+
+</div>
+
+<div class="login-box">
+
+<button id="googleLogin">
+Login with Google
+</button>
+
+<button id="logoutBtn">
+Logout
+</button>
+
+<p id="userInfo"></p>
+
+</div>
+
+<div class="like-box">
+
+<button id="likeBtn">
+👍 Like
+</button>
+
+<p>
+Likes:
+<span id="likeCount">0</span>
+</p>
+
+</div>
+
+</nav>
+
+    <h1>🌌 Welcome to My Space Website</h1>
+
+    <p>
+        This is my first real website made for my astro lovers!!!
+    </p>
+
+    <a href="planets.html">
+    <button id="exploreBtn">Explore Planets</button>
+</a>
+<div class="cards">
+
+    <div class="card">
+        <h2>🪐 Planets</h2>
+
+<img src="planets.jpg">
+
+        <p>Explore all planets in our solar system.</p>
+    </div>
+
+    <div class="card">
+        <h2>🌌 Galaxies</h2>
+
+<img src="galaxy.jpg">
+
+        <p>Learn about beautiful galaxies in deep space.</p>
+    </div>
+
+    <div class="card">
+        <h2>🚀 Rockets</h2>
+
+<img src="rocket.jpg">
+
+        <p>Discover powerful rockets and space missions.</p>
+    </div>
+
+</div>
+<footer>
+    <p>© 2026 Space Explorer | Built by Aditya D. Gaikwad 🚀</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+const toggleBtn = document.getElementById("theme-toggle");
+
+toggleBtn.onclick = function(){
+
+    document.body.classList.toggle("light-mode");
+
+}
+
+</script>
+
+<script>
+
+function searchPlanet(){
+
+    let input =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    if(input === "earth"){
+        window.location.href = "earth.html";
+    }
+
+    else if(input === "mars"){
+        window.location.href = "mars.html";
+    }
+
+    else if(input === "mercury"){
+        window.location.href = "mercury.html";
+    }
+
+    else if(input === "venus"){
+        window.location.href = "venus.html";
+    }
+
+    else if(input === "jupiter"){
+        window.location.href = "jupiter.html";
+    }
+
+    else if(input === "saturn"){
+        window.location.href = "saturn.html";
+    }
+
+    else if(input === "uranus"){
+        window.location.href = "uranus.html";
+    }
+
+    else if(input === "neptune"){
+        window.location.href = "neptune.html";
+    }
+
+    else{
+        alert("Planet not found!");
+    }
+
+}
+
+</script>
+
+<audio id="clickSound" src="sounds/click.wav"></audio>
+
+<script>
+
+const clickSound =
+document.getElementById("clickSound");
+
+document.querySelectorAll("button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        clickSound.currentTime = 0;
+
+        clickSound.play();
+
+    });
+
+});
+
+</script>
+
+<section class="nasa-section">
+
+<h1>🛰 NASA Astronomy Picture</h1>
+
+<img id="nasaImage" width="500">
+
+<p id="nasaText"></p>
+
+</section>
+
+<script>
+
+const apiKey = "mK3CSFd0wPBMelbs7VoNLa46usC1Gl5fE4CiJWUq";
+
+fetch(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}`)
+
+.then(response => response.json())
+
+.then(data => {
+
+    document.getElementById("nasaImage").src =
+    data.url;
+
+    document.getElementById("nasaText").innerText =
+    data.title;
+
+})
+
+.catch(error => {
+
+    console.log(error);
+
+});
+
+</script>
+
+<div class="review-box">
+
+<h2>⭐ Reviews</h2>
+
+<input type="text"
+id="reviewInput"
+placeholder="Write your review...">
+
+<button id="submitReview">
+Post Review
+</button>
+
+<div id="reviewsList"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+signInWithPopup,
+GoogleAuthProvider,
+signOut
+
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+
+getFirestore,
+doc,
+getDoc,
+setDoc,
+updateDoc,
+increment,
+Collection,
+addDoc,
+getDocs
+
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyC6HLau3pVszuAWMDY_JMwrCEe3N9H8dSQ",
+
+authDomain: "ag-astroverse-5c4ba.firebaseapp.com",
+
+projectId: "ag-astroverse-5c4ba",
+
+storageBucket: "ag-astroverse-5c4ba.firebasestorage.app",
+
+messagingSenderId: "748198600157",
+
+appId: "1:748198600157:web:b384598c402ee7f60f2a34"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const auth = getAuth();
+
+const provider =
+new GoogleAuthProvider();
+
+const loginBtn =
+document.getElementById("googleLogin");
+
+const logoutBtn =
+document.getElementById("logoutBtn");
+
+const userInfo =
+document.getElementById("userInfo");
+
+loginBtn.onclick = () => {
+
+signInWithPopup(auth, provider)
+
+.then((result) => {
+
+userInfo.innerHTML =
+"Welcome " + result.user.displayName;
+
+})
+
+.catch((error) => {
+
+console.log(error);
+
+});
+
+};
+
+logoutBtn.onclick = () => {
+
+signOut(auth);
+
+userInfo.innerHTML = "";
+
+};
+
+const likeBtn =
+document.getElementById("likeBtn");
+
+const likeCount =
+document.getElementById("likeCount");
+
+const likeRef =
+doc(db, "website", "likes");
+
+async function loadLikes(){
+
+const docSnap =
+await getDoc(likeRef);
+
+if(docSnap.exists()){
+
+likeCount.innerText =
+docSnap.data().count;
+
+}
+else{
+
+await setDoc(likeRef, {
+count:0
+});
+
+}
+
+}
+
+loadLikes();
+
+likeBtn.onclick = async () => {
+
+await updateDoc(likeRef, {
+count: increment(1)
+});
+
+loadLikes();
+
+};
+
+const reviewInput =
+document.getElementById("reviewInput");
+
+const submitReview =
+document.getElementById("submitReview");
+
+const reviewsList =
+document.getElementById("reviewsList");
+
+async function loadReviews(){
+
+reviewsList.innerHTML = "";
+
+const querySnapshot =
+await getDocs(collection(db, "reviews"));
+
+querySnapshot.forEach((doc) => {
+
+const review =
+document.createElement("div");
+
+review.classList.add("review-item");
+
+review.innerHTML = doc.data().text;
+
+reviewsList.appendChild(review);
+
+});
+
+}
+
+loadReviews();
+
+submitReview.onclick = async () => {
+
+if(reviewInput.value.trim() !== ""){
+
+await addDoc(collection(db, "reviews"), {
+
+text: reviewInput.value
+
+});
+
+reviewInput.value = "";
+
+loadReviews();
+
+}
+
+};
+
+</script>
+
+</body>
+
+</html>
